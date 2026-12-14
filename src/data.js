@@ -92,7 +92,7 @@ export const CATEGORIES = [
   { id: 'porcoes', name: 'Porções & Tábuas', i18n: { en: 'Platters & Sharing', es: 'Raciones y Tablas' } },
   { id: 'pratos', name: 'Pratos, Massas & Espetinhos', i18n: { en: 'Mains, Pasta & Skewers', es: 'Platos, Pastas y Brochetas' } },
   { id: 'sobremesas', name: 'Açaí & Sobremesas', i18n: { en: 'Açaí & Desserts', es: 'Açaí y Postres' } },
-  { id: 'bebidas', name: 'Bebidas', i18n: { en: 'Drinks', es: 'Bebidas' } },
+  { id: 'bebidas', name: 'Bebidas & Drinks', i18n: { en: 'Drinks & Cocktails', es: 'Bebidas y Cócteles' } },
 ]
 
 export const CROSS_SELL_DRINK_IDS = ['refri-lata', 'cerveja-media', 'compal', 'agua']
@@ -191,13 +191,37 @@ export const ITEMS = [
     options: [BURGER_MENU_OPTION, BURGER_EXTRAS_OPTION],
   },
   {
+    id: 'trem-frangao',
+    category: 'burgers',
+    tag: 'Especial',
+    name: 'Trem Frangão',
+    desc: 'Hambúrguer de frango 120g, frango desfiado temperado, cheddar cremoso, ovo, salada, milho, batata palha e molho especial.',
+    price: 11.9,
+    image: '/images/trem-frangao.webp',
+    options: [BURGER_MENU_OPTION, BURGER_EXTRAS_OPTION],
+  },
+  {
     id: 'trem-lacador',
     category: 'burgers',
-    name: 'Trem Laçador Burguer',
-    desc: 'Hambúrguer 120g, queijo, ovo, salada, milho, batata palha e molho especial.',
-    price: 8.0,
+    name: 'Trem Laçador (ou Trem Burguer)',
+    desc: 'Hambúrguer 120g, queijo, salada, milho, batata palha e molho especial — escolha Trem Burguer (7,50 €) ou Trem Laçador c/ ovo (8,00 €).',
+    price: 7.5,
     image: '/images/trem-lacador.webp',
-    options: [BURGER_MENU_OPTION, BURGER_EXTRAS_OPTION],
+    options: [
+      {
+        id: 'versao-classico',
+        label: 'Versão',
+        type: 'single',
+        required: true,
+        default: 1,
+        choices: [
+          { label: 'Trem Burguer (sem ovo)', price: 0 },
+          { label: 'Trem Laçador (com ovo)', price: 0.5 },
+        ],
+      },
+      BURGER_MENU_OPTION,
+      BURGER_EXTRAS_OPTION,
+    ],
   },
   {
     id: 'hot-dogs',
@@ -284,6 +308,75 @@ export const ITEMS = [
     desc: 'Porção caprichada de batata frita crocante coberta com cheddar cremoso e bacon em cubos.',
     price: 8.9,
     image: '/images/fritas-cheddar-bacon.webp',
+  },
+  {
+    id: 'torresmo',
+    category: 'porcoes',
+    tag: 'Crocante',
+    name: 'Torresmo',
+    desc: 'Porção de torresmo brasileiro bem sequinho e crocante com limão.',
+    price: 8.9,
+    image: '/images/torresmo.webp',
+  },
+  {
+    id: 'linguica-fritas',
+    category: 'porcoes',
+    name: 'Linguiça c/ Fritas (ou Mandioca Frita)',
+    desc: 'Linguiça acebolada com batata frita (9,90 €) — ou escolha só a porção de Mandioca Frita (7,50 €).',
+    price: 7.5,
+    image: '/images/linguica-fritas.webp',
+    options: [
+      {
+        id: 'opcao-porcao',
+        label: 'Escolha a porção',
+        type: 'single',
+        required: true,
+        default: 1,
+        choices: [
+          { label: 'Mandioca Frita (porção)', price: 0 },
+          { label: 'Linguiça c/ Fritas', price: 2.4 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'frango-passarinho',
+    category: 'porcoes',
+    name: 'Frango à Passarinho',
+    desc: 'Frango à passarinho bem temperado e dourado — com Fritas (10,50 €) ou com Mandioca (12,50 €).',
+    price: 10.5,
+    image: '/images/frango-passarinho.webp',
+    options: [
+      {
+        id: 'acomp-frango',
+        label: 'Acompanhamento',
+        type: 'single',
+        required: true,
+        default: 0,
+        choices: [
+          { label: 'Com Batata Frita', price: 0 },
+          { label: 'Com Mandioca Frita', price: 2.0 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'queijo-coalho',
+    category: 'porcoes',
+    tag: 'Entrada',
+    name: 'Queijo Coalho com Mel',
+    desc: 'Cubos de queijo coalho brasileiro dourados na chapa acompanhados de mel.',
+    price: 5.9,
+    image: '/images/queijo-coalho.webp',
+  },
+  {
+    id: 'dadinho-tapioca',
+    category: 'porcoes',
+    tag: 'Entrada',
+    name: 'Dadinhos de Tapioca',
+    desc: 'Dadinhos crocantes de tapioca com queijo coalho servidos com geleia de pimenta.',
+    price: 5.9,
+    image: '/images/dadinho-tapioca.webp',
   },
   {
     id: 'salgados',
@@ -429,6 +522,14 @@ export const ITEMS = [
     image: '/images/acai.webp',
   },
   {
+    id: 'bolo-fatia',
+    category: 'sobremesas',
+    name: 'Bolo Fatia',
+    desc: 'Fatia generosa de bolo recheado artesanal (sabores disponíveis do dia).',
+    price: 3.9,
+    image: '/images/bolo-fatia.webp',
+  },
+  {
     id: 'bolo-pote',
     category: 'sobremesas',
     name: 'Bolo no Pote',
@@ -462,7 +563,54 @@ export const ITEMS = [
     image: '/images/docinhos.webp',
   },
 
-  // BEBIDAS
+  // BEBIDAS & DRINKS
+  {
+    id: 'caipirinha',
+    category: 'bebidas',
+    tag: 'Drink',
+    name: 'Caipirinha / Caipblack',
+    desc: 'Preparadas na hora — Caipirinha de Limão (Cachaça 51), Maracujá ou Caipblack (vodka preta e limão).',
+    price: 7.9,
+    image: '/images/caipirinha.webp',
+    options: [
+      {
+        id: 'sabor-caip',
+        label: 'Escolha o drink',
+        type: 'single',
+        required: true,
+        default: 0,
+        choices: [
+          { label: 'Caipirinha de Limão' },
+          { label: 'Caipirinha de Maracujá' },
+          { label: 'Caipblack (Vodka preta + limão)' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'gin-drinks',
+    category: 'bebidas',
+    tag: 'Drinks & Gin',
+    name: 'Gin Tónica · Passion Gourmet · Batida',
+    desc: 'Gin com Tónica (7,90 €), Batida de Vinho (7,90 €), Passion Gourmet (8,90 €) ou Cozumel de cerveja (4,50 €).',
+    price: 4.5,
+    image: '/images/gin-drinks.webp',
+    options: [
+      {
+        id: 'tipo-drink',
+        label: 'Escolha o drink',
+        type: 'single',
+        required: true,
+        default: 1,
+        choices: [
+          { label: 'Cozumel (cerveja, limão e sal)', price: 0 },
+          { label: 'Gin com Tónica (limão ou laranja)', price: 3.4 },
+          { label: 'Batida de Vinho (vinho + leite condensado)', price: 3.4 },
+          { label: 'Passion Gourmet (vodka, maracujá e leite condensado)', price: 4.4 },
+        ],
+      },
+    ],
+  },
   {
     id: 'refri-lata',
     category: 'bebidas',
