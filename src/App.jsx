@@ -36,6 +36,19 @@ import {
   formatBRL,
   isOpenNow,
 } from './data.js'
+import { BUSINESS_I18N, CHOICE_I18N, ITEMS_I18N, OPTION_GROUP_I18N } from './i18n-data.js'
+
+function localizeItem(item, lang) {
+  if (!item || lang === 'pt') return item
+  const tr = ITEMS_I18N[item.id]?.[lang]
+  if (!tr) return item
+  return {
+    ...item,
+    name: tr.name || item.name,
+    desc: tr.desc || item.desc,
+    tag: tr.tag || item.tag,
+  }
+}
 
 const CART_STORAGE_KEY = BUSINESS.storageKey || `cardapio_cart_${BUSINESS.slug || 'v1'}`
 const LANG_STORAGE_KEY = 'menu_lang_v1'
@@ -228,6 +241,11 @@ function normalize(str = '') {
 export default function App() {
   const [lang, setLangState] = useState(getInitialLang)
   const ui = UI_I18N[lang] || UI_I18N.pt
+  const biz = useMemo(() => {
+    const tr = lang !== 'pt' ? BUSINESS_I18N[lang] : null
+    return tr ? { ...BUSINESS, ...tr } : BUSINESS
+  }, [lang])
+  const localizedItems = useMemo(() => ITEMS.map((it) => localizeItem(it, lang)), [lang])
   const setLang = (next) => {
     setLangState(next)
     try {
@@ -272,18 +290,18 @@ export default function App() {
     const q = normalize(query)
     return CATEGORIES.map((cat) => ({
       ...cat,
-      items: ITEMS.filter((it) => {
+      items: localizedItems.filter((it) => {
         if (it.category !== cat.id) return false
         if (!q) return true
         return normalize(`${it.name} ${it.desc} ${it.tag || ''}`).includes(q)
       }),
     })).filter((s) => s.items.length > 0)
-  }, [query])
+  }, [query, localizedItems])
 
   const featuredItems = useMemo(() => {
-    const byIds = (FEATURED_IDS || []).map((id) => ITEMS.find((i) => i.id === id)).filter(Boolean)
-    return byIds.length ? byIds : ITEMS.filter((i) => i.featured).slice(0, 4)
-  }, [])
+    const byIds = (FEATURED_IDS || []).map((id) => localizedItems.find((i) => i.id === id)).filter(Boolean)
+    return byIds.length ? byIds : localizedItems.filter((i) => i.featured).slice(0, 4)
+  }, [localizedItems])
 
   const showToast = (msg) => {
     setToast(msg)
@@ -348,7 +366,7 @@ export default function App() {
                 className="h-7 w-auto shrink-0 rounded-md object-contain"
               />
             ) : null}
-            <span className="hidden truncate font-semibold text-(--c-yellow) sm:inline">{BUSINESS.neighborhood}</span>
+            <span className="hidden truncate font-semibold text-(--c-yellow) sm:inline">{biz.neighborhood}</span>
             <span className="truncate font-bold text-(--c-yellow) sm:hidden">{BUSINESS.shortName}</span>
             {initialTable ? (
               <span className="inline-flex shrink-0 items-center rounded-full bg-emerald-400 px-2 py-0.5 text-[11px] font-extrabold text-black">
@@ -427,7 +445,7 @@ export default function App() {
               {BUSINESS.name}
             </h1>
             <p className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-(--c-ink)/85 sm:text-base">
-              {BUSINESS.tagline}
+              {biz.tagline}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -474,7 +492,7 @@ export default function App() {
                 className="aspect-[16/10] w-full object-cover"
               />
               <span className="absolute bottom-3 left-3 rounded-full border-2 border-(--c-ink) bg-(--c-yellow) px-3 py-1 text-xs font-extrabold uppercase text-(--c-ink) shadow-[2px_2px_0_#141414]">
-                Menu +2,00 € · Zero Comissões
+                {biz.heroBadge || 'Menu +2,00 € · Zero Comissões'}
               </span>
             </div>
           </div>
@@ -685,7 +703,7 @@ export default function App() {
             </p>
             <p className="font-display mt-1.5 text-xl uppercase">{BUSINESS.name}</p>
             <ul className="mt-2.5 space-y-1.5 text-xs font-medium text-(--c-muted)">
-              {(BUSINESS.highlights || []).map((h) => (
+              {(biz.highlights || []).map((h) => (
                 <li key={h} className="flex items-start gap-1.5">
                   <Check className="mt-0.5 size-3.5 shrink-0 text-(--c-accent)" aria-hidden="true" />
                   <span>{h}</span>
@@ -718,7 +736,7 @@ export default function App() {
                 </span>
               ))}
             </div>
-            <p className="mt-3 text-xs text-(--c-muted)">{BUSINESS.deliveryFeeNote}</p>
+            <p className="mt-3 text-xs text-(--c-muted)">{biz.deliveryFeeNote}</p>
           </div>
         </section>
       </main>
@@ -759,12 +777,13 @@ export default function App() {
 
       {customizing ? (
         <OptionsModal
-          key={customizing.id}
-          item={customizing}
+          key={`${customizing.id}-${lang}`}
+          item={localizeItem(customizing, lang)}
+          lang={lang}
           ui={ui}
           onClose={() => setCustomizing(null)}
           onAdd={(qty, details, unitPrice) => {
-            addToCart(customizing, qty, details, unitPrice)
+            addToCart(localizeItem(customizing, lang), qty, details, unitPrice)
             setCustomizing(null)
           }}
         />
@@ -776,6 +795,8 @@ export default function App() {
           subtotal={subtotal}
           initialTable={initialTable}
           lang={lang}
+          biz={biz}
+          localizedItems={localizedItems}
           ui={ui}
           onQuickAddDrink={(drink) => addToCart(drink, 1, [], drink.price)}
           onSetQty={setQty}
@@ -784,8 +805,8 @@ export default function App() {
         />
       ) : null}
 
-      {qrOpen ? <QrModal ui={ui} onClose={() => setQrOpen(false)} /> : null}
-      {tutorialOpen ? <TutorialModal onClose={() => setTutorialOpen(false)} /> : null}
+      {qrOpen ? <QrModal ui={ui} biz={biz} onClose={() => setQrOpen(false)} /> : null}
+      {tutorialOpen ? <TutorialModal biz={biz} onClose={() => setTutorialOpen(false)} /> : null}
     </div>
   )
 }
@@ -798,7 +819,7 @@ function useEscapeKey(onClose) {
   }, [onClose])
 }
 
-function OptionsModal({ item, ui, onClose, onAdd }) {
+function OptionsModal({ item, lang = 'pt', ui, onClose, onAdd }) {
   useEscapeKey(onClose)
   const [qty, setQty] = useState(1)
   const [note, setNote] = useState('')
@@ -885,10 +906,13 @@ function OptionsModal({ item, ui, onClose, onAdd }) {
 
           {(item.options ?? []).map((g) => (
             <div key={g.id}>
-              <p className="mb-2 text-xs font-extrabold uppercase tracking-wider text-(--c-ink)">{g.label}</p>
+              <p className="mb-2 text-xs font-extrabold uppercase tracking-wider text-(--c-ink)">
+                {lang !== 'pt' ? (OPTION_GROUP_I18N[g.id]?.[lang] || g.label) : g.label}
+              </p>
               <div className="flex flex-wrap gap-2">
                 {g.choices.map((raw, idx) => {
-                  const label = typeof raw === 'string' ? raw : raw.label
+                  const baseLabel = typeof raw === 'string' ? raw : raw.label
+                  const label = lang !== 'pt' ? (CHOICE_I18N[baseLabel]?.[lang] || baseLabel) : baseLabel
                   const delta = typeof raw === 'object' ? (raw.delta ?? raw.price ?? 0) : 0
                   const on = (picked[g.id] ?? []).includes(idx)
                   return (
@@ -963,7 +987,7 @@ function OptionsModal({ item, ui, onClose, onAdd }) {
   )
 }
 
-function CartDrawer({ cart, subtotal, initialTable, lang, ui, onQuickAddDrink, onSetQty, onClear, onClose }) {
+function CartDrawer({ cart, subtotal, initialTable, lang, biz, localizedItems, ui, onQuickAddDrink, onSetQty, onClear, onClose }) {
   useEscapeKey(onClose)
   const [name, setName] = useState('')
   const [orderType, setOrderType] = useState(
@@ -978,8 +1002,8 @@ function CartDrawer({ cart, subtotal, initialTable, lang, ui, onQuickAddDrink, o
 
   const hasDrinkInCart = useMemo(() => cart.some((l) => l.category === 'bebidas'), [cart])
   const crossSellDrinks = useMemo(
-    () => (CROSS_SELL_DRINK_IDS || []).map((id) => ITEMS.find((i) => i.id === id)).filter(Boolean),
-    [],
+    () => (CROSS_SELL_DRINK_IDS || []).map((id) => localizedItems.find((i) => i.id === id)).filter(Boolean),
+    [localizedItems],
   )
 
   const fillTest = () => {
@@ -1179,7 +1203,7 @@ function CartDrawer({ cart, subtotal, initialTable, lang, ui, onQuickAddDrink, o
               />
               <p className="flex items-start gap-1.5 text-[11px] font-medium text-(--c-muted)">
                 <Info className="mt-0.5 size-3.5 shrink-0 text-(--c-accent)" />
-                {BUSINESS.deliveryFeeNote}
+                {biz.deliveryFeeNote}
               </p>
             </div>
           ) : null}
@@ -1270,7 +1294,7 @@ function CartDrawer({ cart, subtotal, initialTable, lang, ui, onQuickAddDrink, o
   )
 }
 
-function QrModal({ ui, onClose }) {
+function QrModal({ ui, biz, onClose }) {
   useEscapeKey(onClose)
   const [mesaNum, setMesaNum] = useState('')
   const wrapRef = useRef(null)
@@ -1313,7 +1337,7 @@ function QrModal({ ui, onClose }) {
         <input
           value={mesaNum}
           onChange={(e) => setMesaNum(e.target.value)}
-          placeholder="Mesa opcional (ex.: 05)"
+          placeholder={biz.qrTablePlaceholder || 'Mesa opcional (ex.: 05)'}
           className="mt-4 h-10 w-full rounded-xl border-2 border-(--c-ink) bg-white px-3 text-center text-sm font-medium"
         />
 
@@ -1332,9 +1356,9 @@ function QrModal({ ui, onClose }) {
   )
 }
 
-function TutorialModal({ onClose }) {
+function TutorialModal({ biz, onClose }) {
   useEscapeKey(onClose)
-  const steps = (BUSINESS.tutorialSteps || []).map((s) => ({
+  const steps = (biz.tutorialSteps || []).map((s) => ({
     ...s,
     icon: TUTORIAL_ICONS[s.iconName] || Sparkles,
   }))
@@ -1343,7 +1367,7 @@ function TutorialModal({ onClose }) {
     <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4" onClick={onClose}>
       <div className="pop-box w-full max-w-md rounded-3xl bg-(--c-bg) p-6" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-display text-lg uppercase">{BUSINESS.tutorialTitle || 'Como funciona'}</h3>
+          <h3 className="font-display text-lg uppercase">{biz.tutorialTitle || 'Como funciona'}</h3>
           <button type="button" onClick={onClose} className="grid size-9 place-items-center rounded-full border-2 border-(--c-ink) bg-white">
             <X className="size-4" />
           </button>
