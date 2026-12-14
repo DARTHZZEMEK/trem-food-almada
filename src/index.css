@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --c-bg: #150c08;
+  --c-surface: #21130d;
+  --c-surface-2: #2d1a11;
+  --c-border: #43281a;
+  --c-text: #fcf5ec;
+  --c-muted: #cbb6a4;
+  --c-accent: #f2b71d;
+  --c-accent-hover: #ffc838;
+  --c-accent-text: #150c08;
+  --c-gold: #ffce4d;
+}
+
+html {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDrawer {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.22s ease-out both;
+}
+
+.animate-drawer {
+  animation: slideDrawer 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
