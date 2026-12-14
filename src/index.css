@@ -1,16 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --c-bg: #150c08;
-  --c-surface: #21130d;
-  --c-surface-2: #2d1a11;
-  --c-border: #43281a;
-  --c-text: #fcf5ec;
-  --c-muted: #cbb6a4;
-  --c-accent: #f2b71d;
-  --c-accent-hover: #ffc838;
-  --c-accent-text: #150c08;
-  --c-gold: #ffce4d;
+  --c-bg: #fff8e7;
+  --c-surface: #ffffff;
+  --c-surface-2: #fff1c9;
+  --c-ink: #141414;
+  --c-text: #141414;
+  --c-muted: #4a4540;
+  --c-border: #141414;
+  --c-accent: #d0300f;
+  --c-accent-hover: #b32609;
+  --c-accent-text: #ffffff;
+  --c-yellow: #ffd23f;
+  --c-gold: #d0300f;
+  color-scheme: light;
 }
 
 html {
@@ -22,7 +25,8 @@ html {
 }
 
 .font-display {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Archivo Black', 'Arial Black', sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -31,6 +35,41 @@ html {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.pop-box {
+  background: var(--c-surface);
+  border: 2px solid var(--c-ink);
+  box-shadow: 4px 4px 0 var(--c-ink);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pop-box:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--c-ink);
+}
+
+.pop-btn {
+  border: 2px solid var(--c-ink);
+  box-shadow: 3px 3px 0 var(--c-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.pop-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--c-ink);
+}
+
+.section-badge {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  background: var(--c-ink);
+  color: var(--c-yellow);
+  font-family: 'Archivo Black', 'Arial Black', sans-serif;
+  text-transform: uppercase;
+  transform: rotate(-1.2deg);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--c-accent);
 }
 
 @keyframes slideUp {
@@ -54,9 +93,9 @@ html {
 }
 
 .animate-slide-up {
-  animation: slideUp 0.22s ease-out both;
+  animation: slideUp 0.2s ease-out both;
 }
 
 .animate-drawer {
-  animation: slideDrawer 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slideDrawer 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
