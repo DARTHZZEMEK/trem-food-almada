@@ -1,6 +1,8 @@
 export const BUSINESS_I18N = {
   en: {
     neighborhood: 'Almada · Authentic Brazilian Flavors in Portugal',
+    hoursText: 'Mon 06:30–18:00 · Tue–Fri 06:30–01:00 · Sat 10:00–01:00 · Sun 18:00–01:00',
+    ratingLabel: '4.7 on Google · Almada',
     tagline: 'Brazilian artisan burgers, sharing platters, grilled picanha, skewers, broths, açaí and desserts in Almada — order via WhatsApp with zero fees.',
     heroBadge: 'Combo +2.00 € · Zero Commission',
     deliveryFeeNote: 'Delivery fee and estimated time confirmed on WhatsApp according to your area in Almada.',
@@ -31,6 +33,8 @@ export const BUSINESS_I18N = {
   },
   es: {
     neighborhood: 'Almada · Auténtico Sabor Brasileño en Portugal',
+    hoursText: 'Lun 06:30–18:00 · Mar–Vie 06:30–01:00 · Sáb 10:00–01:00 · Dom 18:00–01:00',
+    ratingLabel: '4,7 en Google · Almada',
     tagline: 'Hamburguesas artesanales brasileñas, tablas para compartir, picanha, brochetas, caldos, açaí y postres en Almada — pide por WhatsApp sin comisiones.',
     heroBadge: 'Menú +2,00 € · Cero Comisiones',
     deliveryFeeNote: 'Gastos y tiempo estimado de envío confirmados por WhatsApp según tu zona en Almada.',

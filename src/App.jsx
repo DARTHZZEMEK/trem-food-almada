@@ -437,7 +437,7 @@ export default function App() {
                 className="inline-flex items-center gap-1 rounded-full border-2 border-(--c-ink) bg-(--c-ink) px-3 py-1 text-(--c-yellow) transition-transform hover:-translate-y-0.5"
               >
                 <Star className="size-3.5 fill-current" aria-hidden="true" />
-                {BUSINESS.ratingLabel}
+                {biz.ratingLabel}
               </a>
             </div>
 
@@ -479,7 +479,7 @@ export default function App() {
               </a>
               <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-(--c-ink) bg-white/85 px-3 py-1">
                 <Clock className="size-3.5 text-(--c-accent)" aria-hidden="true" />
-                {BUSINESS.hoursText}
+                {biz.hoursText}
               </span>
             </div>
           </div>
@@ -718,7 +718,7 @@ export default function App() {
               {ui.addressTitle}
             </p>
             <p className="mt-1.5 text-sm font-bold">{BUSINESS.address}</p>
-            <p className="mt-1 text-xs text-(--c-muted)">{BUSINESS.hoursText}</p>
+            <p className="mt-1 text-xs text-(--c-muted)">{biz.hoursText}</p>
           </div>
 
           <div>
@@ -745,7 +745,7 @@ export default function App() {
       <footer className="border-t-2 border-(--c-ink) bg-(--c-ink) px-4 py-10 pb-28 text-center text-xs text-white/80">
         <p className="font-display text-xl uppercase text-(--c-yellow)">{BUSINESS.name}</p>
         <p className="mt-1.5">
-          {BUSINESS.address} · {BUSINESS.hoursText}
+          {BUSINESS.address} · {biz.hoursText}
         </p>
       </footer>
 
